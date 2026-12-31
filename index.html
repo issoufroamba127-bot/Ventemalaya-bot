@@ -7,6 +7,14 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> <script>
 const supabaseClient = supabase.createClient('https://dekpmkzgatjeajaedzsg.supabase.co', 'sb_publishable_LHYZrbjET5MKnEnfEqJK9w_kDGRb7QO');
 </script>
+  <script>
+var t;
+function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return 'c'+x.toString(36)}
+function envoi(){var d={},k;for(var i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('carnet-')==0)d[k]=localStorage.getItem(k)}if(!d['carnet-accounts'])return;supabaseClient.from('carnets').upsert({code:h(d['carnet-accounts']),donnees:d,maj:new Date().toISOString()}).then(function(r){console.log(r.error?r.error.message:'supabase ok')})}
+var old=localStorage.setItem.bind(localStorage);
+localStorage.setItem=function(k,v){old(k,v);if(k&&k.indexOf('carnet-')==0){clearTimeout(t);t=setTimeout(envoi,2000)}};
+setTimeout(envoi,3000);
+  </script>
 <meta name="claude:search" content="Application de carnet de ventes pour petits commerçants : enregistrer les ventes, les crédits clients, le stock, les dépenses et le bilan du jour. S’utilise sur téléphone avec un code secret à 4 chiffres par commerçant, et des offres Gratuit, 2 000 F et PRO. Aspect vert et orange, boutons larges, photos des produits. Ressemble à une application de caisse ou de tenue de livre de comptes.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
